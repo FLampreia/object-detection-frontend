@@ -120,17 +120,23 @@ export function VideoDetectionSection() {
         <>
             {detectionError && <InlineFeedback>{detectionError}</InlineFeedback>}
             <section aria-labelledby="video-configuration-title" className="overflow-hidden rounded-xl border border-secondary bg-primary">
+                
                 <div className="flex items-start gap-3 border-b border-secondary bg-secondary px-5 py-4">
+                    
                     <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-secondary bg-primary text-brand-secondary">
                         <SlidersHorizontal className="size-4" aria-hidden="true" />
                     </div>
+
                     <div>
                         <h2 id="video-configuration-title" className="text-sm font-semibold text-primary">Video configuration</h2>
+
                         <p className="mt-1 text-sm text-tertiary">Upload a video and choose how to detect and track its objects.</p>
                     </div>
                 </div>
+
                 <div className="grid grid-cols-1 items-start gap-x-6 gap-y-5 p-5 sm:grid-cols-2 xl:grid-cols-6">
                     <div className="min-w-0 xl:col-span-2">
+
                         <FileUploadInput
                             type="video"
                             accepted="MP4, MKV"
@@ -152,6 +158,7 @@ export function VideoDetectionSection() {
                             }}
                         />
                     </div>
+
                     <div className="min-w-0 xl:col-span-2">
                         <AlgorithmSelect
                             algorithms={algorithms}
@@ -159,18 +166,21 @@ export function VideoDetectionSection() {
                             onAlgorithmChange={setSelectedAlgorithm}
                         />
                     </div>
+
                     <div className="min-w-0 sm:col-span-2 xl:col-span-2">
                         <MultiSelectClassesBox
                             selectedKeys={selectedClasses}
                             onSelectionChange={setSelectedClasses}
                         />
                     </div>
+
                     <div className="min-w-0 xl:col-span-3">
                         <SelectTeamBox
                             selectedTeamId={selectedTeamId}
                             onTeamChange={setSelectedTeamId}
                         />
                     </div>
+
                     <div className="min-w-0 xl:col-span-3">
                         <MinConfidenceInput
                             value={minConfidence}
@@ -203,6 +213,7 @@ export function VideoDetectionSection() {
                     >
                         Define Area
                     </Button>
+                    
                     <Button
                         iconLeading={<Camera01 />}
                         onClick={async () => {

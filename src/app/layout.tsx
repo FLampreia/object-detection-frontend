@@ -17,6 +17,9 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Object Detection App",
   description: "Software to detect objects using YOLO models",
+  icons: {
+    icon: "/Logo.png"
+  }
 };
 
 export const viewport: Viewport = {

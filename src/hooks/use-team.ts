@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import type { SortDescriptor } from "react-aria-components";
 
@@ -292,7 +292,7 @@ export function useTeams() {
     // SORT
     // =========================
 
-    const sortTeams = (teams: Team[]) =>
+    const sortTeams = useCallback((teams: Team[]) =>
         [...teams].sort((a, b) => {
 
             if (a.is_favorite !== b.is_favorite) {
@@ -320,21 +320,21 @@ export function useTeams() {
             }
 
             return 0;
-        });
+        }), [sortDescriptor]);
 
 
 
     const sortedLoggedTeams =
         useMemo(
             () => sortTeams(filteredLoggedTeams),
-            [filteredLoggedTeams, sortDescriptor]
+            [filteredLoggedTeams, sortTeams]
         );
 
 
     const sortedAllTeams =
         useMemo(
             () => sortTeams(filteredAllTeams),
-            [filteredAllTeams, sortDescriptor]
+            [filteredAllTeams, sortTeams]
         );
 
 

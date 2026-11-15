@@ -129,6 +129,7 @@ export function VideoDisplayBox({
                 {videoUrl ? (
                     <div className="relative w-full h-full flex items-center justify-center">
                         <div className="relative flex items-center justify-center w-full h-full">
+                            
                             <video
                                 ref={videoRef}
                                 src={videoUrl}

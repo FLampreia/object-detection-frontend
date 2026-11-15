@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ScanLine } from "lucide-react";
+import { BrandLogo } from "@/components/custom/layout/brand-logo";
 import detectionPreview1 from "../../../../public/images/pessoas1.png";
 import detectionPreview2 from "../../../../public/images/vaca1.png";
 import detectionPreview3 from "../../../../public/images/carros2.png";
@@ -76,7 +76,7 @@ export default function ExampleCarousel({
       
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-secondary px-5 py-4">
         <div className="flex items-center gap-2 text-sm font-semibold text-primary">
-          <ScanLine aria-hidden="true" className="size-4 shrink-0 text-brand-secondary" />
+          <BrandLogo aria-hidden="true" className="size-4 shrink-0 text-brand-secondary" />
           {images[selectedIndex].title}
         </div>
 

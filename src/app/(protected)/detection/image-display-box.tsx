@@ -28,11 +28,13 @@ export function ImageDisplayBox({ imageUrl, detections, area, drawingConfig, onI
         if (!canvas || !img?.complete || !img.naturalWidth || !img.naturalHeight) return
 
         drawAnnotatedImage({ canvas, source: img, detections, area, drawingConfig })
+
         // object-contain may leave empty space inside the image element.
         const rect = img.getBoundingClientRect()
         const scale = Math.min(rect.width / img.naturalWidth, rect.height / img.naturalHeight)
         canvas.style.width = `${img.naturalWidth * scale}px`
         canvas.style.height = `${img.naturalHeight * scale}px`
+
     }, [detections, area, drawingConfig])
 
     useEffect(() => {
@@ -40,10 +42,13 @@ export function ImageDisplayBox({ imageUrl, detections, area, drawingConfig, onI
             draw(imgRef.current, canvasRef.current)
             draw(fullImgRef.current, fullCanvasRef.current)
         })
+
         if (imgRef.current) observer.observe(imgRef.current)
         if (fullImgRef.current) observer.observe(fullImgRef.current)
+
         draw(imgRef.current, canvasRef.current)
         draw(fullImgRef.current, fullCanvasRef.current)
+
         return () => observer.disconnect()
     }, [draw, imageUrl, isOpen])
 
@@ -51,13 +56,16 @@ export function ImageDisplayBox({ imageUrl, detections, area, drawingConfig, onI
         const img = imgRef.current
         if (!img?.complete || !img.naturalWidth) return
         setDownloadError(null)
+
         try {
             const canvas = document.createElement("canvas")
             drawAnnotatedImage({ canvas, source: img, detections, area, drawingConfig, includeSource: true })
+            
             const link = document.createElement("a")
             link.download = "detections.png"
             link.href = canvas.toDataURL("image/png")
             document.body.appendChild(link)
+
             try {
                 link.click()
             } finally {
@@ -88,11 +96,13 @@ export function ImageDisplayBox({ imageUrl, detections, area, drawingConfig, onI
                         />
                         <canvas ref={canvasRef} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
                         <div className="absolute flex gap-2 top-2 right-2">
+                           
                             {detections.length > 0 && (
                                 <button type="button" aria-label="Download annotated image" title="Download annotated image" className="p-2 rounded-md bg-primary hover:bg-brand-primary transition cursor-pointer" onClick={downloadImage}>
                                     <Download size={18} />
                                 </button>
                             )}
+
                             <button type="button" aria-label="Maximize image" title="Maximize image" className="p-2 rounded-md bg-primary hover:bg-brand-primary transition cursor-pointer" onClick={() => setIsOpen(true)}>
                                 <Maximize02 size={18} />
                             </button>
@@ -102,10 +112,13 @@ export function ImageDisplayBox({ imageUrl, detections, area, drawingConfig, onI
                     <div className="relative w-full h-full flex items-center justify-center"><EmptyFile /></div>
                 )}
             </div>
+
             {downloadError && <p role="alert" className="mt-2 text-sm text-error-primary">{downloadError}</p>}
+
             {isOpen && imageUrl && (
                 <FullScreenModal isOpen={isOpen} onClose={() => setIsOpen(false)}>
                     <div className="relative flex h-full w-full items-center justify-center overflow-hidden p-4 sm:p-6">
+                        
                         <img
                             ref={fullImgRef}
                             src={imageUrl}
@@ -113,6 +126,7 @@ export function ImageDisplayBox({ imageUrl, detections, area, drawingConfig, onI
                             className="block h-full w-full object-contain"
                             onLoad={(event) => draw(event.currentTarget, fullCanvasRef.current)}
                         />
+                        
                         <canvas ref={fullCanvasRef} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
                     </div>
                 </FullScreenModal>

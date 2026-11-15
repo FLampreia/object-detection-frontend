@@ -165,6 +165,7 @@ export function AllDetectionsSection() {
                 }
             />
 
+            {/* Filters */}
             <div className="space-y-4 border-b border-secondary px-4 py-4 md:px-5">
                 <div className="grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-4">
                     <div className="min-w-0">
@@ -178,27 +179,33 @@ export function AllDetectionsSection() {
                             onChange={(value) => changeFilter(() => setDateRange(value))}
                         />
                     </div>
+
                     <Select label="Model" size="md" placeholder="All models" className="min-w-0"
                         items={[{ id: "all", label: "All models" }, ...models.map((name) => ({ id: name, label: name }))]}
                         value={model ?? "all"} isDisabled={isGenerating || isLoading}
                         onChange={(key) => changeFilter(() => setModel(key === "all" || key === null ? null : String(key)))}>
                         {(item) => <Select.Item id={item.id}>{item.label}</Select.Item>}
                     </Select>
+
                     <Select label="Detection type" size="md" className="min-w-0"
                         items={[{ id: "all", label: "All types" }, ...detectionTypes]}
                         value={detectionType ?? "all"} isDisabled={isGenerating}
                         onChange={(key) => changeFilter(() => setDetectionType(key === "all" || key === null ? null : String(key) as ListDetection["type"]))}>
                         {(item) => <Select.Item id={item.id}>{item.label}</Select.Item>}
                     </Select>
+
                     <Select label="Team" size="md" className="min-w-0"
                         items={[{ id: "all", label: "All teams" }, { id: "unassigned", label: "No team" }, ...teams]}
                         value={teamId ?? "all"} isDisabled={isGenerating || isLoading}
                         onChange={(key) => changeFilter(() => setTeamId(key === "all" || key === null ? null : String(key)))}>
                         {(item) => <Select.Item id={item.id}>{item.label}</Select.Item>}
                     </Select>
+
                 </div>
+
                 {hasFilters && (
                     <div className="flex flex-wrap items-center gap-2" aria-label="Active filters">
+                        
                         {activeFilters.map((filter) => (
                             <button key={filter.id} type="button" disabled={isGenerating}
                                 aria-label={`Clear ${filter.label}`} onClick={() => changeFilter(filter.clear)}
@@ -206,9 +213,11 @@ export function AllDetectionsSection() {
                                 <span className="min-w-0 break-words">{filter.label}</span><X aria-hidden="true" className="size-4 shrink-0" />
                             </button>
                         ))}
+
                         <Button color="link-gray" size="sm" iconLeading={Eraser} isDisabled={isGenerating} onPress={() => changeFilter(clearFilters)}>
                             Clear all filters
                         </Button>
+
                     </div>
                 )}
                 <p role="status" className="text-xs text-tertiary">{allDetections.length} detections{hasFilters ? " match the active filters" : " in your history"}</p>

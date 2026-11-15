@@ -9,11 +9,11 @@ import {
     Filter,
     ImagePlus,
     Map,
-    ScanLine,
     Users,
     Video,
 } from "lucide-react";
 import Header from "@/components/custom/layout/header";
+import { BrandLogo } from "@/components/custom/layout/brand-logo";
 import FeatureCard from "@/components/custom/welcome/featureCard";
 import { Button } from "@/components/base/buttons/button";
 import { useAuth } from "@/hooks/use-auth";
@@ -88,13 +88,14 @@ export const WelcomeScreen = () => {
                 <section aria-labelledby="welcome-title" className="grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-2 lg:gap-14 lg:py-24">
                     <div>
                         <div className="mb-6 inline-flex items-center gap-2.5 rounded-full bg-brand-solid px-4 py-2 text-sm font-semibold text-white shadow-xs">
-                            <ScanLine aria-hidden="true" className="size-5 shrink-0" />
+                            <BrandLogo aria-hidden="true" className="size-5 shrink-0" />
                             Object detection & tracking
                         </div>
 
                         <h1 id="welcome-title" className="max-w-xl text-display-md font-semibold tracking-tight text-primary sm:text-display-lg xl:text-display-xl">
                             Turn visual data into <span className="text-brand-secondary">clear insights.</span>
                         </h1>
+
                         <p className="mt-6 max-w-lg text-md leading-7 text-tertiary sm:text-lg">
                             Detect, track and count objects in photos, videos and live streams.
                             Keep your results organized and share them with your team.
@@ -125,9 +126,11 @@ export const WelcomeScreen = () => {
                 <section id="features" aria-labelledby="features-title" className="scroll-mt-28 border-t-2 border-primary py-12 sm:py-16">
                     <div className="mb-8 max-w-2xl">
                         <p className="text-sm font-semibold text-brand-secondary">Built around your workflow</p>
+                        
                         <h2 id="features-title" className="mt-2 text-display-xs font-semibold tracking-tight text-primary sm:text-display-sm">
                             From detection to understanding.
                         </h2>
+
                         <p className="mt-3 text-md leading-7 text-tertiary">
                             The tools to configure your analysis, inspect results and collaborate in one place.
                         </p>
@@ -144,6 +147,7 @@ export const WelcomeScreen = () => {
                         <h2 id="workflow-title" className="mt-2 text-display-xs font-semibold tracking-tight text-primary sm:text-display-sm">
                             A clear path from source to results.
                         </h2>
+
                         <p className="mt-3 text-md leading-7 text-tertiary">
                             Configure your detection and start exploring in four steps.
                         </p>
@@ -158,6 +162,7 @@ export const WelcomeScreen = () => {
                                     </span>
                                     <Icon aria-hidden="true" className="size-5 text-tertiary" />
                                 </div>
+
                                 <h3 className="text-md font-semibold text-primary">{title}</h3>
                                 <p className="mt-2 text-sm leading-6 text-tertiary">{desc}</p>
                             </li>
@@ -168,8 +173,9 @@ export const WelcomeScreen = () => {
                 <section aria-labelledby="get-started-title" className="mb-12 flex flex-col gap-6 rounded-2xl border border-brand/30 bg-primary p-6 shadow-xs sm:p-8 lg:flex-row lg:items-center lg:justify-between">
                     <div className="flex items-start gap-4">
                         <div className="hidden size-12 shrink-0 items-center justify-center rounded-xl bg-brand-solid text-white sm:flex">
-                            <ScanLine aria-hidden="true" className="size-6" />
+                            <BrandLogo aria-hidden="true" className="size-6" />
                         </div>
+
                         <div>
                             <h2 id="get-started-title" className="text-xl font-semibold text-primary">Ready to explore your visual data?</h2>
                             <p className="mt-2 text-sm leading-6 text-tertiary">Start a detection and keep your results, teams and reports together.</p>

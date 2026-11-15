@@ -228,14 +228,18 @@ export function StreamDetectionSection() {
             {detectionError && <InlineFeedback>{detectionError}</InlineFeedback>}
             <section aria-labelledby="stream-configuration-title" className="overflow-hidden rounded-xl border border-secondary bg-primary">
                 <div className="flex items-start gap-3 border-b border-secondary bg-secondary px-5 py-4">
+                    
                     <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-secondary bg-primary text-brand-secondary">
                         <SlidersHorizontal className="size-4" aria-hidden="true" />
                     </div>
+
                     <div>
                         <h2 id="stream-configuration-title" className="text-sm font-semibold text-primary">Stream configuration</h2>
                         <p className="mt-1 text-sm text-tertiary">Connect a camera or stream and choose how to detect its objects.</p>
                     </div>
+
                 </div>
+
                 <div className="grid grid-cols-1 items-start gap-x-6 gap-y-5 p-5 sm:grid-cols-2 xl:grid-cols-6">
 
                     {/* Input type */}
@@ -346,6 +350,7 @@ export function StreamDetectionSection() {
                             </div>
                         )}
                     </div>
+
                     <div className="min-w-0 xl:col-span-3">
                         <AlgorithmSelect
                             algorithms={algorithms}
@@ -353,18 +358,21 @@ export function StreamDetectionSection() {
                             onAlgorithmChange={setSelectedAlgorithm}
                         />
                     </div>
+
                     <div className="min-w-0 xl:col-span-3">
                         <MultiSelectClassesBox
                             selectedKeys={selectedClasses}
                             onSelectionChange={setSelectedClasses}
                         />
                     </div>
+
                     <div className="min-w-0 xl:col-span-3">
                         <SelectTeamBox
                             selectedTeamId={selectedTeamId}
                             onTeamChange={setSelectedTeamId}
                         />
                     </div>
+
                     <div className="min-w-0 xl:col-span-3">
                         <MinConfidenceInput
                             value={minConfidence}
@@ -424,10 +432,12 @@ export function StreamDetectionSection() {
                             <Tv className="size-4 text-tertiary" aria-hidden="true" />
                             Live preview
                         </h2>
+
                         <p role="status" className="text-sm text-tertiary">
                             {loading ? "Detection running" : videoReady ? "Ready to detect" : "Connect a source to get started"}
                         </p>
                     </div>
+
                     <StreamDisplayBox
                         crossingCounts={crossingCounts}
                         drawingConfig={drawingConfig}
@@ -447,7 +457,9 @@ export function StreamDetectionSection() {
                             })
                         }
                     />
+
                     <DetectionPerformanceInfo performance={detectionPerformance} type="stream" />
+                    
                 </section>
 
                 <TextResultDisplay

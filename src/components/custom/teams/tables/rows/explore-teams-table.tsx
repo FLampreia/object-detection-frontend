@@ -3,8 +3,7 @@
 import { Table } from "@/components/application/table/table";
 import { Avatar } from "@/components/base/avatar/avatar";
 import { ButtonUtility } from "@/components/base/buttons/button-utility";
-import { Trash01, Edit01, X, User01, List } from "@untitledui/icons";
-import { Crown, Star, LogOut } from "lucide-react";
+import { List } from "@untitledui/icons";
 import type { SortDescriptor } from "react-aria-components";
 import type { Team } from "@/types/team";
 import { useTeams } from "@/hooks/use-team";
@@ -14,7 +13,6 @@ import { DeleteTeamModal } from "../../modals/delete-team-modal";
 import { EditTeamModal } from "../../modals/edit-team-modal";
 import { RemoveUserTeamModal } from "../../modals/remove-user-team-modal";
 import { useAuth } from "@/hooks/use-auth";
-import { RoleBadge } from "../../role-badge";
 import { MobileRowDetails } from "@/components/custom/layout/mobile-row-details";
 
 type Props = {

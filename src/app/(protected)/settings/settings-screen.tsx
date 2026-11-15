@@ -32,10 +32,13 @@ export default function SettingsScreen() {
     const hasProfileChanges = username !== (user?.username ?? "") || fullName !== (user?.full_name ?? "");
 
     async function perform(action: Action, operation: () => Promise<void>, successMessage?: string) {
+        
         if (pendingRef.current || !user?.id) return;
+
         pendingRef.current = true;
         setPending(action);
         setFeedback((previous) => ({ ...previous, [action]: undefined }));
+
         try {
             await operation();
             if (successMessage) {
@@ -64,11 +67,14 @@ export default function SettingsScreen() {
 
     function handlePasswordChange(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
+        
         if (!user?.id) return;
+
         if (newPassword !== confirmPassword) {
             setFeedback((previous) => ({ ...previous, password: { message: "Passwords do not match." } }));
             return;
         }
+
         void perform("password", async () => {
             await updatePassword(user.id, newPassword, currentPassword);
             await refreshUser();
@@ -80,7 +86,9 @@ export default function SettingsScreen() {
 
     function handleDeleteAccount(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
+
         if (!user?.id || confirmDelete !== user.username) return;
+
         void perform("delete", async () => {
             await deletePassword(user.id);
             logout();
@@ -98,12 +106,17 @@ export default function SettingsScreen() {
             <PageHeader title="Settings" description="Manage your profile, password and account preferences." icon={<Settings />} />
 
             <div className="grid gap-6 pb-8 lg:grid-cols-2">
+
                 <SectionCard title="Personal information" description="Update the details shown on your profile." icon={<User />} className="flex flex-col" contentClassName="flex flex-1 flex-col">
+                    
                     <form onSubmit={handleProfileSave} aria-busy={pending === "profile"} className="flex flex-1 flex-col gap-5">
+
                         <Input label="Username" autoComplete="username" value={username} onChange={setUsername} isRequired isDisabled={isBusy} />
                         <Input label="Full name" autoComplete="name" value={fullName} onChange={setFullName} isRequired isDisabled={isBusy} />
                         <Input label="Email address" type="email" value={user?.email ?? ""} hint="Your email address cannot be changed here." isDisabled />
+                        
                         {renderFeedback("profile")}
+                       
                         <div className="mt-auto flex justify-end border-t border-secondary pt-5">
                             <Button type="submit" size="md" iconLeading={Save} isDisabled={isBusy || !hasProfileChanges} isLoading={pending === "profile"} showTextWhileLoading>
                                 {pending === "profile" ? "Saving…" : feedback.profile ? "Try again" : "Save changes"}
@@ -114,20 +127,26 @@ export default function SettingsScreen() {
 
                 <SectionCard title="Password & security" description="Choose a new password to protect your account." icon={<Lock />} className="flex flex-col" contentClassName="flex flex-1 flex-col">
                     <form onSubmit={handlePasswordChange} aria-busy={pending === "password"} className="flex flex-1 flex-col gap-5">
+                        
                         <Input label="Current password" type="password" autoComplete="current-password" value={currentPassword} onChange={setCurrentPassword} isRequired isDisabled={isBusy} />
                         <Input label="New password" type="password" autoComplete="new-password" value={newPassword} onChange={setNewPassword} isRequired isDisabled={isBusy} />
                         <Input label="Confirm new password" type="password" autoComplete="new-password" value={confirmPassword} onChange={setConfirmPassword} isRequired isDisabled={isBusy} />
+                        
                         {renderFeedback("password")}
+                        
                         <div className="mt-auto flex justify-end border-t border-secondary pt-5">
+                            
                             <Button type="submit" size="md" iconLeading={Save} isDisabled={isBusy} isLoading={pending === "password"} showTextWhileLoading>
                                 {pending === "password" ? "Updating…" : feedback.password ? "Try again" : "Update password"}
                             </Button>
+
                         </div>
                     </form>
                 </SectionCard>
 
                 <div className="lg:col-span-2">
                     <SectionCard title="Delete account" description="Permanently delete your account. This action cannot be undone." icon={<Trash2 />} destructive>
+                        
                         <form onSubmit={handleDeleteAccount} aria-busy={pending === "delete"} className="space-y-4">
                             <div>
                                 <Input
@@ -140,7 +159,9 @@ export default function SettingsScreen() {
                                     isDisabled={isBusy}
                                 />
                             </div>
+
                             {renderFeedback("delete")}
+
                             <div className="flex justify-end">
                                 <Button
                                     type="submit"
@@ -154,6 +175,7 @@ export default function SettingsScreen() {
                                     {pending === "delete" ? "Deleting…" : "Delete account"}
                                 </Button>
                             </div>
+                            
                         </form>
                     </SectionCard>
                 </div>

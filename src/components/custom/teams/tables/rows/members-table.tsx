@@ -7,13 +7,10 @@ import { BadgeWithIcon } from "@/components/base/badges/badges";
 import { Crown, LogOut } from "lucide-react";
 import { Avatar } from "@/components/base/avatar/avatar";
 import { ButtonUtility } from "@/components/base/buttons/button-utility";
-import { Trash01, Edit01, X, User01, List } from "@untitledui/icons";
+import { X, User01 } from "@untitledui/icons";
 import { useState } from "react";
-import { exitTeam } from "@/services/members";
-import { useTeams } from "@/hooks/use-team";
 import { useAuth } from "@/hooks/use-auth";
 import { RemoveUserTeamModal } from "../../modals/remove-user-team-modal";
-import { useRouter } from "next/navigation";
 import { MobileRowDetails } from "@/components/custom/layout/mobile-row-details";
 
 

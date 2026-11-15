@@ -1,4 +1,3 @@
-import { useState } from "react";
 import type { Selection } from "react-aria-components";
 import { MultiSelect } from "@/components/base/select/multi-select";
 import { cocoClassesItems } from "@/utils/coco-classes";

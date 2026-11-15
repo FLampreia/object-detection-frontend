@@ -3,8 +3,8 @@
 import { Table } from "@/components/application/table/table";
 import { Avatar } from "@/components/base/avatar/avatar";
 import { ButtonUtility } from "@/components/base/buttons/button-utility";
-import { Trash01, Edit01, X, User01, List } from "@untitledui/icons";
-import { Crown, Star, LogOut } from "lucide-react";
+import { Trash01, Edit01, List } from "@untitledui/icons";
+import { Star, LogOut } from "lucide-react";
 import type { SortDescriptor } from "react-aria-components";
 import type { Team } from "@/types/team";
 import { useTeams } from "@/hooks/use-team";

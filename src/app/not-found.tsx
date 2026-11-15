@@ -20,15 +20,19 @@ export default function NotFound() {
         <div className="flex min-h-screen flex-col bg-primary text-primary">
             <header className="border-b border-primary bg-primary/95">
                 <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6 lg:px-8">
+                    
                     <NavigationBrand href="/" />
+                    
                     <Button href="/" color="link-gray" size="sm" iconLeading={Home}>
                         Home
                     </Button>
+
                 </div>
             </header>
 
             <main className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-20 lg:px-8">
                 <section aria-labelledby="not-found-title">
+                    
                     <span className="inline-flex items-center gap-2 rounded-full bg-brand-solid px-4 py-2 text-sm font-semibold text-white shadow-xs">
                         <ScanSearch aria-hidden="true" className="size-4" />
                         404 error
@@ -37,6 +41,7 @@ export default function NotFound() {
                     <h1 id="not-found-title" className="mt-6 text-display-md font-semibold tracking-tight sm:text-display-lg lg:text-display-xl">
                         Page not found
                     </h1>
+
                     <p className="mt-5 max-w-md text-md leading-7 text-tertiary sm:text-lg">
                         The page you&apos;re looking for may have moved, or the link may be incorrect.
                         Head back home to continue exploring your detections.
@@ -53,6 +58,7 @@ export default function NotFound() {
                 </section>
 
                 <div aria-hidden="true" className="relative flex min-h-64 flex-col items-center justify-center overflow-hidden rounded-2xl border border-secondary bg-secondary p-8 sm:min-h-88 lg:min-h-104">
+                    
                     <div className="absolute inset-6 rounded-xl border border-secondary sm:inset-8" />
                     <div className="absolute left-6 top-6 size-9 rounded-tl-xl border-l-2 border-t-2 border-brand sm:left-8 sm:top-8" />
                     <div className="absolute right-6 top-6 size-9 rounded-tr-xl border-r-2 border-t-2 border-brand sm:right-8 sm:top-8" />

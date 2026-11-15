@@ -71,12 +71,16 @@ export function PhotoDetectionSection() {
                     <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-secondary bg-primary text-brand-secondary">
                         <SlidersHorizontal className="size-4" aria-hidden="true" />
                     </div>
+
                     <div>
                         <h2 id="photo-configuration-title" className="text-sm font-semibold text-primary">Photo configuration</h2>
                         <p className="mt-1 text-sm text-tertiary">Upload a photo and choose how to detect its objects.</p>
                     </div>
+
                 </div>
+
                 <div className="grid grid-cols-1 items-start gap-x-6 gap-y-5 p-5 sm:grid-cols-2 xl:grid-cols-6">
+                    
                     <div className="min-w-0 xl:col-span-2">
                         <FileUploadInput
                             type="photo"
@@ -89,6 +93,7 @@ export function PhotoDetectionSection() {
                             }}
                         />
                     </div>
+
                     <div className="min-w-0 xl:col-span-2">
                         <AlgorithmSelect
                             algorithms={algorithms}
@@ -96,18 +101,21 @@ export function PhotoDetectionSection() {
                             onAlgorithmChange={setSelectedAlgorithm}
                         />
                     </div>
+
                     <div className="min-w-0 sm:col-span-2 xl:col-span-2">
                         <MultiSelectClassesBox
                             selectedKeys={selectedClasses}
                             onSelectionChange={setSelectedClasses}
                         />
                     </div>
+
                     <div className="min-w-0 xl:col-span-3">
                         <SelectTeamBox
                             selectedTeamId={selectedTeamId}
                             onTeamChange={setSelectedTeamId}
                         />
                     </div>
+
                     <div className="min-w-0 xl:col-span-3">
                         <MinConfidenceInput
                             value={minConfidence}
@@ -130,6 +138,7 @@ export function PhotoDetectionSection() {
                     >
                         Define Area
                     </Button>
+
                     <Button
                         iconLeading={<Camera01 />}
                         onClick={detectImage}
@@ -157,13 +166,16 @@ export function PhotoDetectionSection() {
 
             <div className="mt-6 flex w-full flex-col gap-6">
                 <section aria-labelledby="photo-preview-title" className="min-w-0">
+                    
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                         <h2 id="photo-preview-title" className="flex items-center gap-2 text-sm font-semibold text-primary">
                             <ImageIcon className="size-4 text-tertiary" aria-hidden="true" />
                             Image preview
                         </h2>
+
                         {file && <p className="min-w-0 break-all text-sm text-tertiary">{file.name}</p>}
                     </div>
+
                     <ImageDisplayBox
                         imageUrl={imageUrl}
                         detections={detections}
@@ -176,6 +188,7 @@ export function PhotoDetectionSection() {
                             })
                         }
                     />
+                    
                     <DetectionPerformanceInfo performance={detectionPerformance} type="photo" />
                 </section>
 

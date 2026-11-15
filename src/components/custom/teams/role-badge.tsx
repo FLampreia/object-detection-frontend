@@ -1,7 +1,7 @@
 "use client"
 
-import { Crown, Star } from "lucide-react";
-import { Trash01, Edit01, X, User01, List } from "@untitledui/icons";
+import { Crown, } from "lucide-react";
+import { X, User01 } from "@untitledui/icons";
 import { BadgeWithIcon } from "@/components/base/badges/badges";
 
 type Props = {

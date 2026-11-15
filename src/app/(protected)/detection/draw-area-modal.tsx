@@ -59,16 +59,18 @@ export function DrawAreaModal({
     colors = DEFAULT_AREA_LINE_COLORS,
     onSave,
 }: Props) {
-    const [selectedTypeOfDraw, setSelectedTypeOfDraw] =
-        useState<DrawType>("area");
+
+    const [selectedTypeOfDraw, setSelectedTypeOfDraw] = useState<DrawType>("area");
     const [finalRect, setFinalRect] = useState<Area | null>(area);
     const [finalLine, setFinalLine] = useState<Line | null>(line);
     const [areaColor, setAreaColor] = useState(colors.areaColor);
     const [lineColor, setLineColor] = useState(colors.lineColor);
     const [isDragging, setIsDragging] = useState(false);
+
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const imageRef = useRef<HTMLImageElement>(null);
     const videoRef = useRef<HTMLVideoElement>(null);
+    
     const dragRef = useRef<Drag | null>(null);
     const isLive = !!videoStream || !!streamUrl;
     const [videoReady, setVideoReady] = useState(false);

@@ -1,4 +1,4 @@
-import type { Area, Detection, Line, ReportConfig } from "@/types"
+import type { Area, Detection, ReportConfig } from "@/types"
 
 interface DrawNotationsOptions {
     canvas: HTMLCanvasElement

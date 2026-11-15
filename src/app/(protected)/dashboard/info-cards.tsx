@@ -66,7 +66,7 @@ export default function InfoCards({
                                 key={item.type}
                                 className="flex min-w-0 flex-col items-center justify-center gap-2 rounded-lg bg-secondary px-2 py-4 text-center"
                             >
-                                <p className="text-xs font-medium break-words text-tertiary capitalize">
+                                <p className="text-xs font-medium wrap-break-word text-tertiary capitalize">
                                     {item.type}
                                 </p>
                                 

@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, FileBarChart, LogIn, ScanLine, UserPlus, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, FileBarChart, LogIn, UserPlus, Users } from "lucide-react";
+import { BrandLogo } from "@/components/custom/layout/brand-logo";
 import { Button } from "@/components/base/buttons/button";
 import { Input } from "@/components/base/input/input";
 import { NavigationBrand } from "@/components/custom/layout/navigation-brand";
@@ -17,7 +18,7 @@ import ExampleCarousel from "@/components/custom/welcome/exemple-carousel";
 type AuthMode = "login" | "signup";
 
 const highlights = [
-    { icon: ScanLine, label: "Detect and track objects across your visual sources." },
+    { icon: BrandLogo, label: "Detect and track objects across your visual sources." },
     { icon: Users, label: "Share results and collaborate with your teams." },
     { icon: FileBarChart, label: "Keep your history organized and export reports." },
 ];
@@ -118,7 +119,7 @@ export default function AuthScreen() {
                 <section aria-labelledby="auth-intro-title" className="hidden lg:block">
 
                     <span className="inline-flex items-center gap-2 rounded-full bg-brand-solid px-4 py-2 text-sm font-semibold text-white shadow-xs">
-                        <ScanLine aria-hidden="true" className="size-4" />
+                        <BrandLogo aria-hidden="true" className="size-4" />
                         Object detection & tracking
                     </span>
 
@@ -166,6 +167,7 @@ export default function AuthScreen() {
                                 { id: "login", label: "Log in" },
                                 { id: "signup", label: "Sign up" },
                             ] as const).map((item) => (
+
                                 <button
                                     key={item.id}
                                     type="button"
@@ -181,15 +183,18 @@ export default function AuthScreen() {
                                 >
                                     {item.label}
                                 </button>
+
                             ))}
                         </div>
 
                         <div className="mb-5 flex size-12 items-center justify-center rounded-xl bg-brand-solid text-white shadow-xs">
                             {isSignup ? <UserPlus aria-hidden="true" className="size-6" /> : <LogIn aria-hidden="true" className="size-6" />}
                         </div>
+
                         <h1 id="auth-title" className="text-display-xs font-semibold tracking-tight text-primary">
                             {isSignup ? "Create your account" : "Welcome back"}
                         </h1>
+                        
                         <p className="mt-2 text-sm leading-6 text-tertiary">
                             {isSignup
                                 ? "Start organizing your detections and collaborating with your team."
